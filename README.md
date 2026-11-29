@@ -1,0 +1,79 @@
+# Prep Time Bot
+
+A Discord timekeeper for virtual debates. It is the Discord version of the Prep Time Android app: templates with a number of speakers that share one speech length and bell moments, a live countdown, pause, extend, and a looping time-up bell, played in your voice channel.
+
+## What it does
+
+- `/template create name speakers length [bells]`: save a template for this server. Times are `90`, `7:00` or `1:30:00`. Bells are elapsed moments, for example `1:00, 6:00`.
+- `/template edit name [rename] [speakers] [length] [bells]`: change a template. Use `bells:none` to clear the bells.
+- `/template delete name`: delete a template (asks you to confirm).
+- `/template list`: show this server's templates.
+- `/round start template`: the bot joins your voice channel and posts a timer message.
+
+The timer message shows the active speaker's countdown and every speaker's state: waiting, ready, speaking, paused, time up (with overtime like `+00:00:12`) or done. It refreshes every 5 seconds and right after every button press.
+
+Buttons on the timer message:
+
+| Button | What it does |
+| --- | --- |
+| Start | Starts the current speaker. The next speaker waits for Start. |
+| Pause / Resume | Pauses or resumes. Off during overtime. |
+| End turn | Ends the current speaker's turn and moves to the next. |
+| Stop bell | In overtime, stops the bell and ends the turn. |
+| +15s, +30s, +45s, +1m, +2m | Adds time. In overtime, the extension starts from the moment you tap. |
+| Extend… | Adds a custom number of seconds (1 to 3600). |
+| End round | Asks you to confirm, then stops the timer and leaves voice. |
+
+Sound: one ding at each bell moment, and a repeating bell at time up until you stop it, end the turn, extend, or end the round.
+
+Who can press the buttons: the person who started the round, members with **Manage Server**, and members with a role named **Timekeeper**. Anyone else gets a private refusal. Template commands are open to everyone in the server.
+
+One round runs per server at a time.
+
+## Setup
+
+You need Node.js 22.9 or newer (developed on Node 26).
+
+1. Create an application at the [Discord Developer Portal](https://discord.com/developers/applications).
+2. On the **Bot** page, select **Reset Token** and copy the token. No privileged intents are needed.
+3. Copy the **Application ID** from **General Information**.
+4. Invite the bot. On **OAuth2 → URL Generator**, tick the scopes `bot` and `applications.commands`, then the bot permissions **View Channel**, **Send Messages**, **Connect** and **Speak**. Open the generated URL and pick your server.
+5. In this folder:
+
+   ```powershell
+   npm install
+   ```
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Fill in `DISCORD_TOKEN` and `CLIENT_ID`. For testing, also set `GUILD_ID` (your server's ID) so commands appear at once. Without `GUILD_ID` the commands are global and can take up to an hour to appear.
+6. Register the slash commands (run again whenever commands change):
+
+   ```powershell
+   npm run deploy
+   ```
+
+## Running
+
+```powershell
+npm start
+```
+
+The bot prints `Logged in as ...` when it is ready. Templates are saved in `data/templates.json` (set `DATA_FILE` to change it).
+
+Tests:
+
+```powershell
+npm test
+```
+
+## Hosting notes
+
+- The bot must run all the time to keep rounds going. A round lives in memory: if the process restarts, running rounds end (templates are kept).
+- Any always-on host with Node 22.9+ works: a small VPS, a Raspberry Pi, or a container platform with a persistent disk for `data/`.
+- Voice needs outbound UDP. Some free hosts block it; the timer message still works there but you hear no bells.
+- No ffmpeg is needed. Bells are generated in code and encoded with `opusscript`. If you can install native modules, `npm install @discordjs/opus` gives faster encoding.
+- Voice uses Discord's end-to-end encryption (DAVE) through `@snazzah/davey`, installed with `@discordjs/voice`.
+- Use a process manager (for example `pm2` or a systemd service) to restart the bot if it crashes.

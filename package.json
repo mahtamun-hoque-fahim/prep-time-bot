@@ -1,0 +1,28 @@
+{
+  "name": "prep-time-bot",
+  "version": "1.0.0",
+  "description": "Discord debate timekeeper bot",
+  "scripts": {
+    "test": "node --test",
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "deploy": "node --env-file-if-exists=.env scripts/deploy-commands.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mahtamun-hoque-fahim/prep-time-bot.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mahtamun-hoque-fahim/prep-time-bot/issues"
+  },
+  "homepage": "https://github.com/mahtamun-hoque-fahim/prep-time-bot#readme",
+  "dependencies": {
+    "@discordjs/voice": "^0.19.2",
+    "discord.js": "^14.28.1",
+    "opusscript": "^0.0.8"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "private": true
+}
