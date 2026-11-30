@@ -98,3 +98,7 @@ npm test
 - No ffmpeg is needed. Bells are generated in code and encoded with `opusscript`. If you can install native modules, `npm install @discordjs/opus` gives faster encoding.
 - Voice uses Discord's end-to-end encryption (DAVE) through `@snazzah/davey`, installed with `@discordjs/voice`.
 - Use a process manager (for example `pm2` or a systemd service) to restart the bot if it crashes.
+
+## Legal
+
+[Terms of Service](TERMS.md) · [Privacy Policy](PRIVACY.md)
