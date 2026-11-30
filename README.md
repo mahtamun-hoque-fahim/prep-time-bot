@@ -31,13 +31,21 @@ Buttons on the timer message:
 
 Sound: one ding at each bell moment, and a repeating bell at time up until you stop it, end the turn, extend, or end the round.
 
-The ding is the same alert tone the phone app plays. For the time-up sound, the bot loops `sounds/timeup.pcm` if it exists, otherwise a built-in bell. To use your phone's alarm (or any sound), decode it once with Chrome, no ffmpeg needed:
+The ding is the phone app's alert tone (1319 Hz, three short beeps) with the overtones a phone speaker adds. For the time-up sound, the bot loops `sounds/timeup.pcm` if it exists, otherwise a built-in bell.
+
+To make the phone's alarm sound, copy `AlarmClock.ogg` from the phone (`adb pull /product/media/audio/alarms/AlarmClock.ogg sounds/`), then decode it with Chrome (no ffmpeg needed) and rebuild it sharp and loud:
 
 ```powershell
-node scripts/decode-sound.js AlarmClock.ogg sounds/timeup.pcm
+node scripts/decode-sound.js sounds/AlarmClock.ogg sounds/alarm-original.pcm
 ```
 
-`sounds/` is not committed, since phone alarm sounds are usually not free to share. Copy it to your host along with the code.
+```powershell
+node scripts/rebuild-alarm.js sounds/alarm-original.pcm sounds/timeup.pcm
+```
+
+To loop any other sound as it is, decode it straight to `sounds/timeup.pcm` and skip the rebuild.
+
+`sounds/` is not committed, since phone alarm sounds are usually not free to share. Copy it to your host along with the code. [DECISIONS.md](DECISIONS.md) explains how both sounds were made.
 
 Who can press the buttons: the person who started the round, members with **Manage Server**, and members with a role named **Timekeeper**. Anyone else gets a private refusal. Template commands are open to everyone in the server.
 

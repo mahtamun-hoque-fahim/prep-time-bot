@@ -22,16 +22,27 @@ export function bellPcm(seconds = 1.2, f0 = 880) {
   return buf;
 }
 
-/** Android's ToneGenerator TONE_CDMA_ALERT_CALL_GUARD, the phone app's ding: 1319 Hz, 125 ms on / 125 ms off, 3 times. */
+/**
+ * The phone app's ding: Android's ToneGenerator TONE_CDMA_ALERT_CALL_GUARD (1319 Hz, 125 ms on / 125 ms off, 3 times),
+ * plus the overtones a phone speaker adds, measured from a recording and brightened (see DECISIONS.md).
+ */
 export function callGuardPcm() {
+  const harmonics = [[1, 0], [2, -16], [3, -11], [4, -22], [5, -20], [6, -28], [7, -30]]; // [multiple of 1319 Hz, dB]
   const on = 0.125 * RATE, period = 0.25 * RATE, ramp = 0.003 * RATE; // ramp avoids clicks at each edge
   const n = 3 * period;
-  const buf = Buffer.alloc(n * 4);
+  const wave = new Float64Array(n);
+  let peak = 0;
   for (let i = 0; i < n; i++) {
     const k = i % period;
     if (k >= on) continue;
     const env = Math.min(1, k / ramp, (on - k) / ramp);
-    const s = Math.round(Math.sin((2 * Math.PI * 1319 * i) / RATE) * env * 0.7 * 32767);
+    for (const [h, db] of harmonics) wave[i] += 10 ** (db / 20) * Math.sin((2 * Math.PI * 1319 * h * i) / RATE);
+    wave[i] *= env;
+    peak = Math.max(peak, Math.abs(wave[i]));
+  }
+  const buf = Buffer.alloc(n * 4);
+  for (let i = 0; i < n; i++) {
+    const s = Math.round((wave[i] / peak) * 0.89 * 32767); // -1 dBFS peak, same as the alarm
     buf.writeInt16LE(s, i * 4);
     buf.writeInt16LE(s, i * 4 + 2);
   }
