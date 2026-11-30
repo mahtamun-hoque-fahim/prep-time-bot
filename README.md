@@ -42,7 +42,7 @@ You need Node.js 22.9 or newer (developed on Node 26).
 1. Create an application at the [Discord Developer Portal](https://discord.com/developers/applications).
 2. On the **Bot** page, select **Reset Token** and copy the token. No privileged intents are needed.
 3. Copy the **Application ID** from **General Information**.
-4. Invite the bot. On **OAuth2 → URL Generator**, tick the scopes `bot` and `applications.commands`, then the bot permissions **View Channel**, **Send Messages**, **Connect** and **Speak**. Open the generated URL and pick your server.
+4. Invite the bot. On **OAuth2 → URL Generator**, tick the scopes `bot` and `applications.commands`, then the bot permissions **View Channels**, **Send Messages**, **Embed Links**, **Connect** and **Speak**. Open the generated URL and pick your server.
 5. In this folder:
 
    ```powershell
