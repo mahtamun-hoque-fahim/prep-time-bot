@@ -1,4 +1,5 @@
 // Bell sounds synthesized as 48 kHz stereo s16le PCM, played raw (no ffmpeg).
+import { readFileSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import { AudioPlayerStatus, StreamType, createAudioPlayer, createAudioResource } from '@discordjs/voice';
 
@@ -38,7 +39,18 @@ export function callGuardPcm() {
 }
 
 const DING = callGuardPcm();
-const LOOP = bellPcm(0.8); // one strike per 0.8 s while time is up
+/** Time-up loop: sounds/timeup.pcm (48 kHz stereo s16le) when present, else one synthesized strike per 0.8 s. */
+function loadLoop() {
+  try {
+    const pcm = readFileSync(new URL('../sounds/timeup.pcm', import.meta.url));
+    return pcm.subarray(0, pcm.length - (pcm.length % 4)); // whole frames, so repeats stay gapless and in phase
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e;
+    return bellPcm(0.8);
+  }
+}
+
+const LOOP = loadLoop();
 
 /** BellPort backed by a voice AudioPlayer. */
 export class VoiceBell {
