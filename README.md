@@ -1,5 +1,8 @@
 # Prep Time Bot
 
+![License](https://img.shields.io/github/license/mahtamun-hoque-fahim/prep-time-bot?style=flat-square&color=0052FF)
+![Stars](https://img.shields.io/github/stars/mahtamun-hoque-fahim/prep-time-bot?style=flat-square)
+
 A Discord timekeeper for virtual debates. It is the Discord version of the Prep Time Android app: templates with a number of speakers that share one speech length and bell moments, a live countdown, pause, extend, and a looping time-up bell, played in your voice channel.
 
 ## What it does
