@@ -15,7 +15,7 @@ A Discord timekeeper for virtual debates. It is the Discord version of the Prep 
 - `/template list`: show this server's templates.
 - `/round start template`: the bot joins your voice channel and posts a timer message.
 
-The timer message shows the active speaker's countdown and every speaker's state: waiting, ready, speaking, paused, time up (with overtime like `+00:00:12`) or done. It refreshes every 5 seconds and right after every button press.
+The timer message shows the active speaker's countdown and every speaker's state: waiting, ready, speaking, paused, time up (with overtime like `+00:00:12`) or done. It refreshes every 5 seconds and right after every button press. Next to the countdown, a Discord live timestamp ("time up in 42 seconds", then "time up 12 seconds ago" in overtime) ticks every second in each viewer's app without any message edits. It counts in whole minutes until the last minute.
 
 Buttons on the timer message:
 

@@ -19,6 +19,15 @@ const label = (c, isActive, now) => {
   }
 };
 
+/**
+ * Discord renders `<t:…:R>` as a relative time that each viewer's app updates live with no message edits:
+ * "time up in 42 seconds", then "time up 12 seconds ago" in overtime. Hidden while paused or not started.
+ */
+export function liveDeadline(c, now) {
+  if (c.phase !== Phase.RUNNING && c.phase !== Phase.OVERTIME) return '';
+  return ` · time up <t:${Math.round((now + c.remainingMs(now)) / 1000)}:R>`; // stable: now + remaining is a fixed moment while running
+}
+
 export class Round {
   constructor({ template, starterId, connection }) {
     this.template = template;
@@ -76,7 +85,7 @@ export class Round {
     const lines = this.ctl.clocks.map((k, j) => `${j === i ? '▶' : '　'} Speaker ${j + 1} — ${label(k, j === i, now)}`);
     const head = this.ended
       ? 'Round ended'
-      : c ? `Speaker ${i + 1}: **${formatClock(c.remainingMs(now))}**` : 'All speakers done';
+      : c ? `Speaker ${i + 1}: **${formatClock(c.remainingMs(now))}**${liveDeadline(c, now)}` : 'All speakers done';
     const embed = new EmbedBuilder()
       .setTitle(`⏱ ${this.template.name}`)
       .setDescription(`${head}\n\n${lines.join('\n')}`)

@@ -23,6 +23,7 @@ Why Prep Time Bot is built the way it is. Newest sections last. Dates are when t
 ## Discord behaviour (2026-11-29)
 
 - **Timer message refresh:** every 5 seconds, plus right away on any state change (button, bell, time up). Discord rate limits make faster live edits unreliable.
+- **Live countdown with a Discord timestamp (2026-11-30).** The timer shows `time up <t:…:R>`, which every viewer's Discord app counts down live on its own: no edits, no rate limit. It shows whole minutes until under a minute, then seconds, and in overtime reads "12 seconds ago". Hidden while paused or before Start; pause, extend and end update it at once. Chosen over 1–2 s message edits, which can lag or bunch up under Discord's edit limits. A shared on-screen timer was ruled out: bots cannot stream video, and a Discord Activity is a separate app needing Discord's approval.
 - **Edits go through the message, not the interaction token**, because interaction tokens expire after 15 minutes and rounds can run longer.
 - **Who can press buttons:** the round starter, members with Manage Server, or a role named `Timekeeper` (any capitalization). Others get a private refusal. Template commands are open to everyone (not asked to lock them).
 - **One round per server.** The server is reserved before joining voice, so two quick `/round start`s cannot both win.
