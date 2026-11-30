@@ -21,7 +21,23 @@ export function bellPcm(seconds = 1.2, f0 = 880) {
   return buf;
 }
 
-const DING = bellPcm(1.2);
+/** Android's ToneGenerator TONE_CDMA_ALERT_CALL_GUARD, the phone app's ding: 1319 Hz, 125 ms on / 125 ms off, 3 times. */
+export function callGuardPcm() {
+  const on = 0.125 * RATE, period = 0.25 * RATE, ramp = 0.003 * RATE; // ramp avoids clicks at each edge
+  const n = 3 * period;
+  const buf = Buffer.alloc(n * 4);
+  for (let i = 0; i < n; i++) {
+    const k = i % period;
+    if (k >= on) continue;
+    const env = Math.min(1, k / ramp, (on - k) / ramp);
+    const s = Math.round(Math.sin((2 * Math.PI * 1319 * i) / RATE) * env * 0.7 * 32767);
+    buf.writeInt16LE(s, i * 4);
+    buf.writeInt16LE(s, i * 4 + 2);
+  }
+  return buf;
+}
+
+const DING = callGuardPcm();
 const LOOP = bellPcm(0.8); // one strike per 0.8 s while time is up
 
 /** BellPort backed by a voice AudioPlayer. */
