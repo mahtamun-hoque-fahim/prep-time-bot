@@ -1,5 +1,7 @@
 # Prep Time Bot
 
+![Prep Time — debate timekeeper](assets/banner.png)
+
 ![License](https://img.shields.io/github/license/mahtamun-hoque-fahim/prep-time-bot?style=flat-square&color=0052FF)
 ![Stars](https://img.shields.io/github/stars/mahtamun-hoque-fahim/prep-time-bot?style=flat-square)
 
