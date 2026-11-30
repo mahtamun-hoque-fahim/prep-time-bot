@@ -53,7 +53,7 @@ You need Node.js 22.9 or newer (developed on Node 26).
    Copy-Item .env.example .env
    ```
 
-   Fill in `DISCORD_TOKEN` and `CLIENT_ID`. For testing, also set `GUILD_ID` (your server's ID) so commands appear at once. Without `GUILD_ID` the commands are global and can take up to an hour to appear.
+   Fill in `DISCORD_TOKEN` and `CLIENT_ID` (`.env.local` works too). For testing, also set `GUILD_ID` (your server's ID) so commands appear at once. Without `GUILD_ID` the commands are global and can take up to an hour to appear.
 6. Register the slash commands (run again whenever commands change):
 
    ```powershell

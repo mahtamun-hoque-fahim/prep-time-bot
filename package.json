@@ -4,8 +4,8 @@
   "description": "Discord debate timekeeper bot",
   "scripts": {
     "test": "node --test",
-    "start": "node --env-file-if-exists=.env src/index.js",
-    "deploy": "node --env-file-if-exists=.env scripts/deploy-commands.js"
+    "start": "node --env-file-if-exists=.env --env-file-if-exists=.env.local src/index.js",
+    "deploy": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/deploy-commands.js"
   },
   "repository": {
     "type": "git",
